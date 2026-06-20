@@ -1,0 +1,38 @@
+package dev.elder.agendamento.infrastructure.mapper;
+
+import dev.elder.agendamento.core.entities.Agendamento;
+import dev.elder.agendamento.infrastructure.dto.AgendamentoResponse;
+import org.springframework.stereotype.Component;
+
+@Component
+public class AgendamentoResponseMapper {
+
+    public AgendamentoResponse toDto(Agendamento agendamento) {
+        return new AgendamentoResponse(
+                agendamento.id(),
+                agendamento.titulo(),
+                agendamento.descricao(),
+                agendamento.dataInicio(),
+                agendamento.dataFim(),
+                agendamento.status(),
+                agendamento.usuario(),
+                agendamento.criadoEm(),
+                agendamento.atualizadoEm()
+        );
+    }
+
+    public Agendamento toEntity(AgendamentoResponse agendamentoResponse) {
+        return new Agendamento(
+                agendamentoResponse.id(),
+                agendamentoResponse.titulo(),
+                agendamentoResponse.descricao(),
+                agendamentoResponse.dataInicio(),
+                agendamentoResponse.dataFim(),
+                agendamentoResponse.status(),
+                agendamentoResponse.usuario(),
+                agendamentoResponse.criadoEm(),
+                agendamentoResponse.atualizadoEm()
+        );
+    }
+
+}
